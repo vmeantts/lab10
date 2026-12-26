@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com"
+            xmlns:fx="http://javafx.com"
+            fx:controller="com.example.lab10.geometry.GeometryController"
+            prefWidth="850"
+            prefHeight="600"
+            style="-fx-background-color: #20232b;">
+
+    <top>
+        <VBox spacing="12"
+              style="-fx-padding: 15;
+                     -fx-background-color: #303541;">
+
+            <Label text="Геометрические фигуры"
+                   style="-fx-font-size: 22px;
+                          -fx-text-fill: white;
+                          -fx-font-weight: bold;"/>
+
+            <HBox spacing="10">
+                <Button text="Добавить круг"
+                        onAction="#addCircle"/>
+
+                <Button text="Добавить прямоугольник"
+                        onAction="#addRectangle"/>
+
+                <Button text="Добавить треугольник"
+                        onAction="#addTriangle"/>
+
+                <Button text="Очистить холст"
+                        onAction="#clearCanvas"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <Pane fx:id="drawingPane"
+              minWidth="300"
+              minHeight="250"
+              style="-fx-background-color: #f0f0f0;
+                     -fx-border-color: #555555;
+                     -fx-border-width: 2;"/>
+    </center>
+
+    <bottom>
+        <Label fx:id="statusLabel"
+               text="Выберите фигуру для рисования"
+               style="-fx-padding: 12;
+                      -fx-text-fill: white;
+                      -fx-font-size: 14px;"/>
+    </bottom>
+</BorderPane>
